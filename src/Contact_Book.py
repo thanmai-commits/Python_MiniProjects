@@ -1,68 +1,57 @@
-contacts = {
-    "Thanmai" : '5513768986',
-    "Venkateshwarlu" : '8446666148',
-    "Shirisha" : '9975202088',
-    "Bittu" : '9860001633',
-    "Sai" : '8600630540' 
-}
-
-def show_menu ():
+def show_menu():
     print("\n--- Contact Book ---")
-    print("1. Add")
-    print("2. Search")
-    print("3. Delete")
+    print("1. Add Contact")
+    print("2. Search Contact")
+    print("3. Delete Contact")
     print("4. Exit")
 
-def add_contact (contacts):
-    name = input("Enter the name: ").strip()
-    Number = input("Enter the contact number: ").strip()
-    if name and Number :
-        contacts [name] = Number
-    else:
-        print("Error!, Name and Number cannot be Empty.")
+def find_key_by_number(contacts, number):
+    for name, contact_number in contacts.items():
+        if contact_number == number:
+            return name
+    return None
 
-    print(contacts)
-    
+def add_contact(contacts):
+    name = input("Enter name: ").strip()
+    number = input("Enter number: ").strip()
+    if name and number:
+        if name in contacts:
+            print("Contact already exists!")
+        else:
+            contacts[name] = number
+            print(f"Added {name}.")
+    else:
+        print("Error: Fields cannot be empty.")
+
 def search_contact(contacts):
-    name = input ("Enter the name you want to search: ").strip()
-    Number = input("Enter the contact number: ").strip()
-    if name or Number:
-        print(f"Searching for {name} or {Number}")
+    query = input("Enter name or number to search: ").strip()
+    if query in contacts:
+        print(f"Found: {query} : {contacts[query]}")
     else:
-        print("Error! Please enter the Name or Contact Number")
-
-    for user_name, contact_number in contacts.items():
-        if name == user_name or Number == contact_number:
-            print(f"{user_name} : {contact_number}")
-            continue
-    print("User not found")
-
+        name = find_key_by_number(contacts, query)
+        print(f"Found: {name} : {contacts[name]}" if name else "User not found.")
 
 def delete_contact(contacts):
-    name = input("Enter the name you want to delete: ")
-    Number = input("Enter the contact number: ")
-    if name or Number:
-        print(f"Searching for {name} or {Number}")
+    query = input("Enter name or number to delete: ").strip()
+    target = query if query in contacts else find_key_by_number(contacts, query)
+    
+    if target:
+        contacts.pop(target)
+        print(f"Deleted {target}.")
     else:
-        print("Error! Please enter the Name or Contact Number")
+        print("User not found.")
 
-    for user_name, contact_number in contacts.items():
-        if name == user_name or Number == contact_number:
-           contacts.pop(user_name, contact_number)
-           continue
-    print(contacts)
+def main():
+    contacts = {"Thanmai": '5513768986', "Venkateshwarlu": '8446666148'}
+    while True:
+        show_menu()
+        choice = input("Select an option: ")
+        match choice:
+            case '1': add_contact(contacts)
+            case '2': search_contact(contacts)
+            case '3': delete_contact(contacts)
+            case '4': break
+            case _: print("Invalid choice.")
 
-while True:
-    show_menu()
-    choice = input("Enter the Service: ")
-    match choice:
-        case '1':
-            add_contact(contacts)
-        case '2':
-            search_contact(contacts)
-        case '3':
-            delete_contact(contacts)
-        case '4':
-            break
-
-
+if __name__ == "__main__":
+    main()
